@@ -36,6 +36,7 @@ UAS_Machine_Learning/
 │   ├── naive_bayes.py
 │   ├── decision_tree.py
 │   └── random_forest.py
+│   └── visualizer.py
 │
 ├── requirements.txt
 └── README.md
@@ -43,7 +44,7 @@ UAS_Machine_Learning/
 
 **Penjelasan struktur:**
 - `data/` : Menyimpan dataset mentah (CSV)
-- `src/` : Berisi 7 script Python, masing-masing untuk satu algoritma
+- `src/` : Berisi 7 script Python, masing-masing untuk satu algoritma machine learning, visualizer.py untuk visualisasi
 - `requirements.txt` : Daftar library yang dibutuhkan
 - `README.md` : Dokumentasi project
 
