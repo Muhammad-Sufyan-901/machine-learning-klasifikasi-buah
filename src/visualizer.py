@@ -1,6 +1,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap
+import os
 
 def plot_decision_boundary(X, y, model, title):
     X1, X2 = np.meshgrid(
@@ -22,7 +23,22 @@ def plot_decision_boundary(X, y, model, title):
         edgecolor='k'
     )
 
+    # Extract algorithm name for folder (e.g. "KNN (Training Set)" -> "knn")
+    algorithm_name = title.split(' (')[0].replace(" ", "_").lower()
+    output_dir = os.path.join("output", algorithm_name)
+    
+    # Create output directory if it doesn't exist
+    if not os.path.exists(output_dir):
+        os.makedirs(output_dir)
+
     plt.title(title)
     plt.xlabel('Mean Red')
     plt.ylabel('Mean Green')
-    plt.show()
+    
+    # Sanitize filename
+    filename = title.replace(" ", "_").replace("(", "").replace(")", "") + ".png"
+    save_path = os.path.join(output_dir, filename)
+    
+    plt.savefig(save_path)
+    print(f"Plot saved to {save_path}")
+    plt.close()
